@@ -1,0 +1,63 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Files</title>
+    <link rel="icon" href="favicon.svg" type="image/svg+xml" />
+    <link rel="stylesheet" href="css/app.css?v=5" />
+</head>
+<body>
+    <div id="app" class="app">
+        <header class="topbar">
+            <div class="brand">
+                <strong>Files</strong>
+                <span id="brand-home">Home</span>
+            </div>
+            <form id="search-form" class="search" role="search">
+                <input id="search" type="search" placeholder="Search names in this folder" autocomplete="off" spellcheck="false" aria-label="Search names in this folder" />
+                <label class="search-mode">
+                    <span class="sr-only">Search in</span>
+                    <select id="search-mode" aria-label="Search in">
+                        <option value="name">Names</option>
+                        <option value="content">Contents</option>
+                    </select>
+                </label>
+            </form>
+            <div class="toolbar">
+                <button type="button" class="btn" id="btn-upload">Upload</button>
+                <button type="button" class="btn" id="btn-new-folder">New folder</button>
+                <button type="button" class="btn" id="btn-rename" disabled>Rename</button>
+                <button type="button" class="btn" id="btn-duplicate" disabled>Duplicate</button>
+                <button type="button" class="btn" id="btn-copy" disabled>Copy</button>
+                <button type="button" class="btn" id="btn-move" disabled>Move</button>
+                <button type="button" class="btn danger" id="btn-delete" disabled>Delete</button>
+                <button type="button" class="btn" id="btn-refresh">Refresh</button>
+                <button type="button" class="btn" id="btn-link">Copy link</button>
+                <label class="check"><input type="checkbox" id="show-hidden" /> Hidden</label>
+            </div>
+        </header>
+        <nav id="breadcrumb" class="breadcrumb" aria-label="Folder path"></nav>
+        <div id="workspace" class="workspace preview-closed">
+            <div class="listing">
+                <p id="notice" class="notice" hidden></p>
+                <div id="columns" class="columns" role="row">
+                    <input type="checkbox" id="select-all" aria-label="Select all in this view" />
+                </div>
+                <div id="list" class="list" tabindex="0">
+                    <p id="empty" class="empty" hidden></p>
+                </div>
+            </div>
+            <aside id="preview" class="preview" hidden aria-label="Preview"></aside>
+        </div>
+        <footer class="statusbar">
+            <span id="status" aria-live="polite">Loading…</span>
+            <span class="keys">↑↓ select · Enter open · Delete · Backspace up · / search</span>
+        </footer>
+    </div>
+    <div id="toasts" class="toasts" aria-live="polite"></div>
+    <dialog id="dialog"></dialog>
+    <div id="drop-overlay" class="drop-overlay" hidden>Drop to upload into this folder</div>
+    <script type="module" src="js/app.js?v=5"></script>
+</body>
+</html>

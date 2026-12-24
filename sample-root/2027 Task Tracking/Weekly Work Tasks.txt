@@ -1,0 +1,7 @@
+Weekly Work Tasks
+
+[ ] Review project requirements
+[ ] Implement new features
+[ ] Perform code reviews
+[ ] Update technical documentation
+[ ] Submit weekly status report
