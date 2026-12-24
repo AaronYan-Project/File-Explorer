@@ -1,4 +1,4 @@
-import { ApiError } from "./api.js?v=5";
+import { ApiError } from "./api.js?v=7";
 import { FolderDrop } from "./drop.js";
 import { baseName, copyText, formatBytes, formatBytesExact, formatDate, parentOf } from "./format.js";
 import { createIcon } from "./icons.js";
@@ -492,6 +492,13 @@ export class FileBrowser {
         this.router.update({ ...state, preview: "" });
     }
 
+    #clearPreviewIfRemoved(paths) {
+        const preview = this.router.read().preview;
+        if (!preview) return;
+        const removed = paths.some((path) => preview === path || preview.startsWith(`${path}/`));
+        if (removed) this.#clearPreview();
+    }
+
     async #syncPreview() {
         const path = this.router.read().preview;
         this.#previewAbort?.abort();
@@ -884,6 +891,8 @@ export class FileBrowser {
             onConfirm: async () => {
                 const results = await this.api.transfer(action, selected, dest);
                 this.#report(results, action === "move" ? "Moved" : "Copied");
+                if (action === "move")
+                    this.#clearPreviewIfRemoved(results.filter((result) => result.ok).map((result) => result.path));
                 const movedAway = action === "move" && selected.some((path) => path === this.#state.path || this.#state.path.startsWith(`${path}/`));
                 if (movedAway) this.#navigate(dest);
                 else await this.#load();
@@ -921,6 +930,7 @@ export class FileBrowser {
             onConfirm: async () => {
                 const results = await this.api.remove(selected);
                 this.#report(results, "Deleted");
+                this.#clearPreviewIfRemoved(results.filter((result) => result.ok).map((result) => result.path));
                 this.#selection.clear();
                 await this.#load();
             }
